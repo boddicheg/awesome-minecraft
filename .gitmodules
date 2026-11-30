@@ -1,0 +1,9 @@
+[submodule "mods/MowziesMobs"]
+	path = mods/MowziesMobs
+	url = https://github.com/boddicheg/MowziesMobs.git
+[submodule "mods/JRFTL"]
+	path = mods/JRFTL
+	url = https://github.com/boddicheg/JRFTL.git
+[submodule "mods/Enderman-Overhaul"]
+	path = mods/Enderman-Overhaul
+	url = https://github.com/boddicheg/Enderman-Overhaul.git
