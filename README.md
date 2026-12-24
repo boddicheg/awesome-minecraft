@@ -14,8 +14,8 @@ Overhaul, JRFTL, Mowzie's Mobs, and Schematic Builder from source.
    server with Java 25. [Fabric installation](#install-fabric)
 2. **Build the mod JARs.** Run the build script to collect the JARs under
    `libs/<mod-folder>/`. [Build from source](#build-from-source)
-3. **Install the mods.** Copy the JARs and their Fabric dependencies into
-   `/srv/nvme1/MinecraftFabric/server/mods/`, then restart the server with
+3. **Install the mods.** Copy the server-compatible JARs and their Fabric
+   dependencies into `/srv/nvme1/MinecraftFabric/server/mods/`, then run
    `sudo systemctl restart minecraft.service` on the server.
 
 | Dependency | Build version | Required by |
@@ -26,6 +26,44 @@ Overhaul, JRFTL, Mowzie's Mobs, and Schematic Builder from source.
 | [Resourceful Config](https://modrinth.com/mod/resourceful-config/version/GMW14IUd) | 4.0.1 | Enderman Overhaul |
 | [Forge Config API Port](https://modrinth.com/mod/forge-config-api-port/version/jUe0ucoE) | 26.1.5 | Mowzie's Mobs |
 | [WorldEdit](https://modrinth.com/mod/worldedit/version/gjsLvJfW) | 7.4.3 | Schematic Builder |
+
+## Mods
+
+These are the standalone mods in `libs/`. Modrinth release links match the JARs
+in this collection. Fabric 26.1 builds published elsewhere link to their
+GitHub or CurseForge release pages.
+
+| Mod | Release or project |
+| --- | --- |
+| Accessories (Unofficial 26.x Port) | [Modrinth](https://modrinth.com/mod/accessories-unofficial-fabric-port/version/qQDTSjLV) |
+| AppleSkin | [Modrinth](https://modrinth.com/mod/appleskin/version/zLlqqiTA) |
+| Artifacts | [Modrinth](https://modrinth.com/mod/artifacts/version/RAHdA2ed) |
+| Backpacked | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/backpacked/files/7866692) |
+| Better Snowball | [Modrinth](https://modrinth.com/mod/better-snowball/version/cHgEENI7) |
+| ChoiceTheorem's Overhauled Village | [Modrinth](https://modrinth.com/mod/ct-overhaul-village/version/fCld3sEH) |
+| Concurrent Chunk Management Engine | [Modrinth](https://modrinth.com/mod/c2me-fabric/version/tKXPZtpT) |
+| Distant Horizons | [Modrinth](https://modrinth.com/mod/distanthorizons/version/QHxoccsN) |
+| Dungeons and Taverns | [Modrinth](https://modrinth.com/mod/dungeons-and-taverns/version/Su1qplQ7) |
+| Dungeons and Taverns Ancient City Overhaul | [Modrinth](https://modrinth.com/mod/dungeons-and-taverns-ancient-city-overhaul/version/qlqjG40V) |
+| Dungeons and Taverns Stronghold Overhaul | [Modrinth](https://modrinth.com/mod/dungeons-and-taverns-stronghold-overhaul/version/PhiBm7he) |
+| Enderman Overhaul | [Upstream on Modrinth](https://modrinth.com/mod/enderman-overhaul) · [Fabric 26.1 fork](https://github.com/boddicheg/Enderman-Overhaul/releases/tag/v2.0.3-fabric-26.1) |
+| Enderscape | [Modrinth](https://modrinth.com/mod/enderscape/version/N7HhWOxJ) |
+| FallingTree | [Modrinth](https://modrinth.com/mod/fallingtree/version/E3qS6Mdl) |
+| FerriteCore | [Modrinth](https://modrinth.com/mod/ferrite-core/version/d5ddUdiB) |
+| Goblin Traders | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/goblin-traders/files/7843667) |
+| Incendium | [Modrinth](https://modrinth.com/mod/incendium/version/dmD183NM) |
+| JRFTL | [Upstream on Modrinth](https://modrinth.com/mod/jrftl) · [Fabric 26.1 fork](https://github.com/boddicheg/JRFTL/releases/tag/v1.10.0-fabric-26.1) |
+| Lithium | [Modrinth](https://modrinth.com/mod/lithium/version/Oqq8TOAV) |
+| MoogsEndStructures | [Modrinth](https://modrinth.com/mod/mes-moogs-end-structures/version/S7bUhX4n) |
+| Mowzie's Mobs | [Upstream on Modrinth](https://modrinth.com/mod/mowzies-mobs) · [Fabric 26.1 fork](https://github.com/boddicheg/MowziesMobs/releases/tag/v1.9.0-fabric-26.1) |
+| Particle Rain (client-only) | [Modrinth](https://modrinth.com/mod/particle-rain/version/wV2mmo30) |
+| Schematic Builder | [Fabric 26.1 release on GitHub](https://github.com/boddicheg/Schematic-Builder/releases/tag/v1.0.0-fabric-26.1) |
+| Simple Voice Chat | [Modrinth](https://modrinth.com/mod/simple-voice-chat/version/PVub6ooe) |
+| Structory | [Modrinth](https://modrinth.com/mod/structory/version/TUbwu7eG) |
+| Towns and Towers | [Modrinth](https://modrinth.com/datapack/towns-and-towers/version/eN3WLQ3P) |
+| Trek | [Modrinth](https://modrinth.com/mod/trek/version/OYbFzi8L) |
+| Trinkets Updated | [Modrinth](https://modrinth.com/mod/trinkets-updated/version/XkGsalta) |
+| Veinminer | [Modrinth](https://modrinth.com/mod/veinminer/version/h4Z7xAL0) |
 
 ## Install Fabric
 
