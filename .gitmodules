@@ -7,3 +7,6 @@
 [submodule "mods/Enderman-Overhaul"]
 	path = mods/Enderman-Overhaul
 	url = https://github.com/boddicheg/Enderman-Overhaul.git
+[submodule "mods/Schematic-Builder"]
+	path = mods/Schematic-Builder
+	url = https://github.com/boddicheg/Schematic-Builder.git
