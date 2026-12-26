@@ -5,23 +5,29 @@
 [![Java 25](https://img.shields.io/badge/Java-25-E76F00)](#usage)
 [![Build from source](https://img.shields.io/badge/Build-from_source-6F42C1)](#build-from-source)
 
-Deploy a **Minecraft Java Edition 26.1** Fabric server and build Enderman
-Overhaul, JRFTL, Mowzie's Mobs, and Schematic Builder from source.
+Set up a **Minecraft Java Edition 26.1** Fabric server and client with the mods
+from `libs/`, including Waystones. Build Enderman Overhaul, JRFTL, Mowzie's
+Mobs, and Schematic Builder from source when you need to rebuild their JARs.
 
 ## Usage
 
-1. **Install Fabric.** Deploy Fabric Loader 0.20.1 for Minecraft 26.1 on your
-   server with Java 25. [Fabric installation](#install-fabric)
-2. **Build the mod JARs.** Run the build script to collect the JARs under
-   `libs/<mod-folder>/`. [Build from source](#build-from-source)
-3. **Install the mods.** Copy the server-compatible JARs and their Fabric
-   dependencies into `/srv/nvme1/MinecraftFabric/server/mods/`, then run
-   `sudo systemctl restart minecraft.service` on the server. Use the
-   [Waystones installer](#install-waystones) for Waystones and its libraries.
+1. **Install Fabric.** Use Minecraft 26.1, Fabric Loader 0.20.1, and Java 25
+   on the client and server. [Server deployment](#install-fabric)
+2. **Prepare the mod JARs.** The mod collection is in `libs/`. To populate
+   `libs/Waystones/`, run the Waystones installer in library mode. To rebuild
+   the source mods, run `build-mods.ps1`. [Waystones library](#populate-the-waystones-library)
+   · [Build from source](#build-from-source)
+3. **Install the mods.** Put the JARs and their dependencies directly in the
+   appropriate `mods/` folder, using one copy of each dependency. Copy
+   server-compatible mods to `/srv/nvme1/MinecraftFabric/server/mods/` and
+   client-compatible mods to the Fabric client's `mods/` folder.
+   [Waystones client and server setup](#install-on-the-client-and-server)
+4. **Load the mods.** Relaunch Minecraft on the client and run
+   `sudo systemctl restart minecraft.service` on the server.
 
 | Dependency | Build version | Required by |
 | --- | --- | --- |
-| [Fabric API](https://modrinth.com/mod/fabric-api/version/3dM0X6ou) | 0.155.3+26.1.2 | All four mods |
+| [Fabric API](https://modrinth.com/mod/fabric-api/version/3dM0X6ou) | 0.155.3+26.1.2 | All four source mods and Waystones |
 | [GeckoLib](https://modrinth.com/mod/geckolib/version/yUpAp23B) | 5.5 | Enderman Overhaul, Mowzie's Mobs |
 | [Resourceful Lib](https://modrinth.com/mod/resourceful-lib/version/G0rgQsmz) | 4.0.2 | Enderman Overhaul |
 | [Resourceful Config](https://modrinth.com/mod/resourceful-config/version/GMW14IUd) | 4.0.1 | Enderman Overhaul |
@@ -30,9 +36,8 @@ Overhaul, JRFTL, Mowzie's Mobs, and Schematic Builder from source.
 
 ## Mods
 
-These are the standalone mods in `libs/`. Modrinth release links match the JARs
-in this collection. Fabric 26.1 builds published elsewhere link to their
-GitHub or CurseForge release pages.
+These are the standalone mods available under `libs/`. Release links match the
+JARs in the collection. [Library setup for Waystones](#populate-the-waystones-library)
 
 | Mod | Release or project |
 | --- | --- |
@@ -69,38 +74,52 @@ GitHub or CurseForge release pages.
 
 ## Install Waystones
 
-Install Waystones on the server and on every client that joins it. The installer
-downloads the pinned Fabric releases from Modrinth and verifies their SHA-512
-checksums. Keep Fabric API 0.155.3+26.1.2 installed on both sides.
+Install Waystones, Balm, Shogi, and Fabric API on the server and on every client
+that joins it. The [installer](fabric/install_waystones.py) downloads the pinned
+Waystones, Balm, and Shogi JARs from Modrinth and verifies their SHA-512 checksums.
 
 | Mod | Version |
 | --- | --- |
 | Waystones | [26.1.2.19](https://modrinth.com/mod/waystones/version/oCv3D6bm) |
 | Balm | [26.1.2.16](https://modrinth.com/mod/balm/version/sJqLDx6z) |
 | Shogi | [26.1.2.12](https://modrinth.com/mod/shogi/version/u9XumgCL) |
+| Fabric API | [0.155.3+26.1.2](https://modrinth.com/mod/fabric-api/version/3dM0X6ou) |
 
-To populate `libs/Waystones/` in a local checkout, run the installer in library
-mode. It places Balm and Shogi alongside the included Fabric API in
-`libs/Waystones/dependencies/`. The downloaded JARs stay local under the
+### Populate the Waystones library
+
+Run the installer from the repository root to place Waystones in
+`libs/Waystones/` and Balm and Shogi in `libs/Waystones/dependencies/` alongside
+the checked-in Fabric API. The downloaded JARs stay local under the
 [publisher's redistribution terms](https://mods.twelveiterations.com/permissions).
 
 ```powershell
-python .\fabric\install_waystones.py --library .\libs\Waystones
+py -3 .\fabric\install_waystones.py --library .\libs\Waystones
 ```
 
-On Windows, run this from the repository root and relaunch Minecraft. If the
-Fabric profile uses a custom game directory, pass its `mods` folder instead.
+### Install on the client and server
+
+If you populated the library, copy all four JARs directly into each `mods/`
+folder. You can also use the installer to download Waystones, Balm, and Shogi
+directly into a `mods/` folder. For that method, make sure
+`fabric-api-0.155.3+26.1.2.jar` from `libs/Waystones/dependencies/` is already
+in the target folder.
+
+On Windows, run the following command from the repository root for the default
+launcher directory. If the Fabric profile specifies a custom game directory,
+use its `mods/` folder. Relaunch Minecraft after installing the JARs.
 
 ```powershell
-python .\fabric\install_waystones.py "$env:APPDATA\.minecraft\mods"
+py -3 .\fabric\install_waystones.py "$env:APPDATA\.minecraft\mods"
 ```
 
-On the server, run the installer as the Minecraft service user, then restart
-the service.
+On the server, run the following commands from the repository checkout as the
+Minecraft service user. Confirm that `minecraft.service` reports `active` after
+the restart.
 
 ```sh
 python3 fabric/install_waystones.py /srv/nvme1/MinecraftFabric/server/mods
 sudo systemctl restart minecraft.service
+systemctl is-active minecraft.service
 ```
 
 ## Install Fabric
@@ -114,7 +133,7 @@ systemd drop-ins. The SSH login needs the same password for SSH and `sudo`.
    workstation. [Requirements file](fabric/requirements.txt)
 
    ```powershell
-   python -m pip install -r .\fabric\requirements.txt
+   py -3 -m pip install -r .\fabric\requirements.txt
    ```
 
 2. If this is your first connection, verify the server's SSH fingerprint before
@@ -128,7 +147,7 @@ systemd drop-ins. The SSH login needs the same password for SSH and `sudo`.
    Enter the SSH and `sudo` password when prompted. [Deployment script](fabric/deploy_fabric.py)
 
    ```powershell
-   python .\fabric\deploy_fabric.py
+   py -3 .\fabric\deploy_fabric.py
    ```
 
 The script installs the Fabric launcher and restarts the service if the launcher
