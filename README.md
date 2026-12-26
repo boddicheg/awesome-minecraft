@@ -16,7 +16,8 @@ Overhaul, JRFTL, Mowzie's Mobs, and Schematic Builder from source.
    `libs/<mod-folder>/`. [Build from source](#build-from-source)
 3. **Install the mods.** Copy the server-compatible JARs and their Fabric
    dependencies into `/srv/nvme1/MinecraftFabric/server/mods/`, then run
-   `sudo systemctl restart minecraft.service` on the server.
+   `sudo systemctl restart minecraft.service` on the server. Use the
+   [Waystones installer](#install-waystones) for Waystones and its libraries.
 
 | Dependency | Build version | Required by |
 | --- | --- | --- |
@@ -64,6 +65,33 @@ GitHub or CurseForge release pages.
 | Trek | [Modrinth](https://modrinth.com/mod/trek/version/OYbFzi8L) |
 | Trinkets Updated | [Modrinth](https://modrinth.com/mod/trinkets-updated/version/XkGsalta) |
 | Veinminer | [Modrinth](https://modrinth.com/mod/veinminer/version/h4Z7xAL0) |
+
+## Install Waystones
+
+Install Waystones on the server and on every client that joins it. The installer
+downloads the pinned Fabric releases from Modrinth and verifies their SHA-512
+checksums. Keep Fabric API 0.155.3+26.1.2 installed on both sides.
+
+| Mod | Version |
+| --- | --- |
+| Waystones | [26.1.2.19](https://modrinth.com/mod/waystones/version/oCv3D6bm) |
+| Balm | [26.1.2.16](https://modrinth.com/mod/balm/version/sJqLDx6z) |
+| Shogi | [26.1.2.12](https://modrinth.com/mod/shogi/version/u9XumgCL) |
+
+On Windows, run this from the repository root and relaunch Minecraft. If the
+Fabric profile uses a custom game directory, pass its `mods` folder instead.
+
+```powershell
+python .\fabric\install_waystones.py "$env:APPDATA\.minecraft\mods"
+```
+
+On the server, run the installer as the Minecraft service user, then restart
+the service.
+
+```sh
+python3 fabric/install_waystones.py /srv/nvme1/MinecraftFabric/server/mods
+sudo systemctl restart minecraft.service
+```
 
 ## Install Fabric
 
