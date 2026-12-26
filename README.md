@@ -65,6 +65,7 @@ GitHub or CurseForge release pages.
 | Trek | [Modrinth](https://modrinth.com/mod/trek/version/OYbFzi8L) |
 | Trinkets Updated | [Modrinth](https://modrinth.com/mod/trinkets-updated/version/XkGsalta) |
 | Veinminer | [Modrinth](https://modrinth.com/mod/veinminer/version/h4Z7xAL0) |
+| Waystones | [Modrinth](https://modrinth.com/mod/waystones/version/oCv3D6bm) |
 
 ## Install Waystones
 
@@ -77,6 +78,15 @@ checksums. Keep Fabric API 0.155.3+26.1.2 installed on both sides.
 | Waystones | [26.1.2.19](https://modrinth.com/mod/waystones/version/oCv3D6bm) |
 | Balm | [26.1.2.16](https://modrinth.com/mod/balm/version/sJqLDx6z) |
 | Shogi | [26.1.2.12](https://modrinth.com/mod/shogi/version/u9XumgCL) |
+
+To populate `libs/Waystones/` in a local checkout, run the installer in library
+mode. It places Balm and Shogi alongside the included Fabric API in
+`libs/Waystones/dependencies/`. The downloaded JARs stay local under the
+[publisher's redistribution terms](https://mods.twelveiterations.com/permissions).
+
+```powershell
+python .\fabric\install_waystones.py --library .\libs\Waystones
+```
 
 On Windows, run this from the repository root and relaunch Minecraft. If the
 Fabric profile uses a custom game directory, pass its `mods` folder instead.
